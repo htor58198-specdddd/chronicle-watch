@@ -15,6 +15,13 @@
       "when": 1785881625884,
       "tag": "0001_polite_shockwave",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798048899408,
+      "tag": "0002_tier_rankings",
+      "breakpoints": true
     }
   ]
 }

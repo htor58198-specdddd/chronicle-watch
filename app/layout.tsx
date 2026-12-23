@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Chronicle — İzleme Yolculuğu",
-  description: "MCU, X-Men ve Fantastic Four için sosyal izleme yolculuğu.",
+  title: "Chronicle — Road to Secret Wars",
+  description: "Secret Wars hazırlık rotası, Marvel kronolojileri ve kişisel tier list.",
   other: {
     "codex-preview": "development",
   },

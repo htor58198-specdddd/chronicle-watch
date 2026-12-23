@@ -190,6 +190,7 @@ export function posterUrlFor(contentId: string) {
 }
 
 export function platformFor(contentId: string, availableUnits: number) {
+  if (contentId === "avengers-doomsday") return "Sinema · vizyon durumunu kontrol et";
   if (contentId === "fantastic-four-1994-unreleased") return "Yayımlanmadı";
   if (!availableUnits) return "Yakında";
   if (multiPlatformById[contentId]) return multiPlatformById[contentId];

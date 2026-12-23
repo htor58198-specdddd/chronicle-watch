@@ -4,6 +4,8 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react
 import { heroAvatarById, heroAvatars } from "../lib/avatar-roster";
 import { catalog, universeNames, type CatalogItem, type ContentType, type Universe } from "../lib/catalog";
 import { platformFor, posterUrlFor } from "../lib/media-meta";
+import SecretWarsRoad from "./secret-wars-road";
+import MarvelTierList from "./marvel-tier-list";
 
 type Profile = {
   userId: string;
@@ -45,7 +47,7 @@ type WatchGroup = {
   }>;
 };
 
-type View = "journey" | "completed" | "groups" | "discover" | "profile";
+type View = "road" | "journey" | "completed" | "tiers" | "groups" | "discover" | "profile";
 type AuthMode = "login" | "signup";
 
 const formatLabels: Record<ContentType, string> = {
@@ -103,7 +105,7 @@ function ChronicleLogo({ compact = false }: { compact?: boolean }) {
       {!compact && (
         <span className="chronicle-wordmark">
           <strong>CHRONICLE</strong>
-          <small>WATCH ORDER</small>
+          <small>SECRET WARS ERA</small>
         </span>
       )}
     </span>
@@ -146,17 +148,17 @@ function AuthShell({ onAuthenticated }: { onAuthenticated: (profile: Profile) =>
           <ChronicleLogo />
         </a>
         <div className="auth-story-copy">
-          <p className="eyebrow">Üç evren · tek izleme yolculuğu</p>
-          <h1>İzledikçe ilerle. Arkadaşlarınla aynı evrende buluş.</h1>
+          <p className="eyebrow">Chronicle · Yeni dönem</p>
+          <h1>ROAD TO <strong>SECRET WARS.</strong></h1>
           <p>
-            MCU, X-Men ve Fantastic Four kronolojilerini takip et; bölümleri işaretle,
-            gruplar kur ve arkadaşlarının yolculuğunu gör.
+            Evrenler birleşmeden önce yolculuğuna devam et. Marvel kronolojilerini takip et,
+            kendi tier list’ini oluştur ve arkadaşlarınla ilerle.
           </p>
         </div>
         <div className="auth-proof" aria-label="Ürün özellikleri">
-          <span>154 yapım</span>
-          <span>Grup maratonları</span>
-          <span>Takip sistemi</span>
+          <span>{catalog.length} yapım</span>
+          <span>Secret Wars rotası</span>
+          <span>Marvel tier list</span>
         </div>
       </section>
 
@@ -215,7 +217,7 @@ function Dashboard({
   onProfile: (profile: Profile) => void;
   onSignOut: () => void;
 }) {
-  const [view, setView] = useState<View>("journey");
+  const [view, setView] = useState<View>("road");
   const [universe, setUniverse] = useState<Universe>("mcu");
   const [format, setFormat] = useState<"all" | ContentType>("all");
   const [query, setQuery] = useState("");
@@ -311,7 +313,7 @@ function Dashboard({
       const gained = Math.max(0, completedUnits - current) * unitXp(item);
       if (completedUnits >= item.availableUnits) {
         setUndoAction({ item, previousUnits: current });
-        setToast(`${item.title} tamamlandı · listeden kaldırıldı · +${gained} XP`);
+        setToast(`${item.title} tamamlandı · izleme arşivine eklendi · +${gained} XP`);
       } else {
         showToast(completedUnits === 0 ? `${item.title} ilerlemeden çıkarıldı.` : `${item.title} ilerledi · +${gained} XP`);
       }
@@ -376,11 +378,13 @@ function Dashboard({
   return (
     <div className="app-shell">
       <header className="topbar">
-        <button className="brand" type="button" onClick={() => setView("journey")}>
+        <button className="brand" type="button" onClick={() => setView("road")}>
           <ChronicleLogo />
         </button>
         <nav aria-label="Ana menü">
-          <button className={view === "journey" ? "active" : ""} onClick={() => setView("journey")}>Yolculuk</button>
+          <button className={view === "road" ? "active" : ""} onClick={() => setView("road")}>Secret Wars</button>
+          <button className={view === "journey" ? "active" : ""} onClick={() => setView("journey")}>Kronolojiler</button>
+          <button className={view === "tiers" ? "active" : ""} onClick={() => setView("tiers")}>Tier List</button>
           <button className={view === "completed" ? "active" : ""} onClick={() => setView("completed")}>İzlenenler <span className="nav-count">{completedCatalog.length}</span></button>
           <button className={view === "groups" ? "active" : ""} onClick={() => setView("groups")}>Gruplar</button>
           <button className={view === "discover" ? "active" : ""} onClick={() => setView("discover")}>Kişiler</button>
@@ -392,6 +396,8 @@ function Dashboard({
       </header>
 
       <main className="main-content">
+        {view === "road" && <SecretWarsRoad progress={progress} onProgress={changeProgress} onChronology={() => setView("journey")} />}
+        {view === "tiers" && <MarvelTierList progress={progress} people={people} username={profile.username} apiFetch={apiFetch} onToast={showToast} />}
         {view === "journey" && (
           <>
             <section className="journey-hero">
@@ -412,7 +418,7 @@ function Dashboard({
                 <span className={completedUnits > 0 ? "earned" : ""}><b>1</b> İlk İz</span>
                 <span className={releasedCatalog.some((item) => item.type === "season" && (progress[item.id] ?? 0) >= item.availableUnits) ? "earned" : ""}><b>S</b> Sezon Avcısı</span>
                 <span><b>3</b> Üç Evrene Dokun</span>
-                <span className="doomsday"><b>◈</b> Doomsday · 18.12.2026</span>
+                <span className="doomsday"><b>◈</b> Secret Wars · Hazırlık dönemi</span>
               </div>
             </section>
 

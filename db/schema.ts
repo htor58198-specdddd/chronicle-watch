@@ -1,5 +1,6 @@
 import { sql } from "drizzle-orm";
 import {
+  check,
   index,
   integer,
   primaryKey,
@@ -122,4 +123,16 @@ export const watchProgress = sqliteTable(
     primaryKey({ columns: [table.userId, table.contentId] }),
     index("watch_progress_updated_idx").on(table.updatedAt),
   ],
+);
+
+// New feature only: no existing account, progress or group rows are changed.
+export const tierRankings = sqliteTable(
+  "tier_rankings",
+  {
+    userId: text("user_id").notNull().references(() => profiles.userId, { onDelete: "cascade" }),
+    contentId: text("content_id").notNull(),
+    tier: text("tier", { enum: ["S", "A", "B", "C", "D"] }).notNull(),
+    updatedAt: text("updated_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.contentId] }), check("tier_rankings_valid_tier", sql`${table.tier} IN ('S', 'A', 'B', 'C', 'D')`)],
 );

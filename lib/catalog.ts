@@ -1849,11 +1849,11 @@ export const catalog: CatalogItem[] = [
     id: "avengers-doomsday",
     title: "Avengers: Doomsday",
     type: "film",
-    lane: "future",
-    story: "Multiverse Saga final yolu",
+    lane: "core",
+    story: "Secret Wars öncesi",
     releaseYear: 2026,
     totalUnits: 1,
-    availableUnits: 0,
+    availableUnits: 1,
     code: "D",
     universes: [
       "mcu"
