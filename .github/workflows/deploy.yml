@@ -32,8 +32,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Deploy with vinext
-        run: npx @vinext/cloudflare deploy
+      - name: Test Secret Wars update
+        run: node --test tests/secret-wars.test.mjs
+
+      - name: Build with pinned Vinext
+        run: npx --no-install vinext build
+
+      - name: Deploy with pinned Wrangler
+        run: npx --no-install wrangler deploy --config dist/server/wrangler.json --keep-vars
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
