@@ -98,9 +98,11 @@ function ChronicleLogo({ compact = false }: { compact?: boolean }) {
   return (
     <span className={`chronicle-logo ${compact ? "compact" : ""}`}>
       <span className="chronicle-emblem" aria-hidden="true">
-        <span className="chronicle-ring" />
-        <span className="chronicle-axis" />
-        <span className="chronicle-node" />
+        <svg className="chronicle-convergence" viewBox="260 190 720 720" fill="none" focusable="false">
+          <path className="convergence-fragment convergence-top" d="M709 232V419L620 500V546L535 629L588 702L514 649L559 385Z" />
+          <path className="convergence-fragment convergence-left" d="M286 792L426 631L588 702L627 720L708 641V692L571 792Z" />
+          <path className="convergence-fragment convergence-right" d="M635 510L813 628L901 771L947 826H862L726 741V635L635 546Z" />
+        </svg>
       </span>
       {!compact && (
         <span className="chronicle-wordmark">
